@@ -1,9 +1,5 @@
 package ua.kpi.comsys.dop;
 
-/**
- * Stateless processor that turns a {@link Notification} into a human-readable report.
- * Data and behaviour are kept apart: records only hold data, this class holds the logic.
- */
 public class NotificationProcessor {
 
     public String process(Notification notification) {

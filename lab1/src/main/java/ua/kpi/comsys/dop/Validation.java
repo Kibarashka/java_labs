@@ -1,8 +1,5 @@
 package ua.kpi.comsys.dop;
 
-/**
- * Shared argument checks used by the compact constructors of the notification records.
- */
 final class Validation {
 
     private Validation() {
