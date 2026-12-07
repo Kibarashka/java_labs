@@ -30,6 +30,15 @@ public class SecurityLogAnalyzer {
                 .toList();
     }
 
+    public List<String> detectIpBursts(Stream<SecurityLog> stream, int burstThreshold, int maxIpsToReport) {
+        requireNonNull(stream, "stream");
+
+        return stream
+                .gather(new IpBurstGatherer(burstThreshold, maxIpsToReport))
+                .limit(maxIpsToReport)
+                .toList();
+    }
+
     private static void requireNonNull(Object value, String name) {
         if (value == null) {
             throw new IllegalArgumentException(name + " cannot be null");
