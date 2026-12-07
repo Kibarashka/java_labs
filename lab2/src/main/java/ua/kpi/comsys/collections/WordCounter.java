@@ -2,9 +2,11 @@ package ua.kpi.comsys.collections;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.regex.Pattern;
 
 public class WordCounter {
@@ -21,6 +23,16 @@ public class WordCounter {
             }
         }
         return counts;
+    }
+
+    public Set<String> getUniqueWords(List<String> textLines) {
+        requireLines(textLines);
+
+        Set<String> unique = new HashSet<>();
+        for (String line : textLines) {
+            unique.addAll(extractWords(line));
+        }
+        return unique;
     }
 
     private static void requireLines(List<String> textLines) {
